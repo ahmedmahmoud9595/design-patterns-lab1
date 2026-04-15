@@ -1,23 +1,27 @@
-class EmailNotification {
-  send(msg) {
+interface INotification {
+  send(msg: string): void;
+}
+
+class EmailNotification implements INotification {
+  send(msg: string): void {
     console.log("Email: " + msg);
   }
 }
 
-class SMSNotification {
-  send(msg) {
+class SMSNotification implements INotification {
+  send(msg: string): void {
     console.log("SMS: " + msg);
   }
 }
 
-class PushNotification {
-  send(msg) {
+class PushNotification implements INotification {
+  send(msg: string): void {
     console.log("Push: " + msg);
   }
 }
 
 class NotificationFactory {
-  static create(type) {
+  static create(type: string): INotification {
     switch (type) {
       case "email":
         return new EmailNotification();

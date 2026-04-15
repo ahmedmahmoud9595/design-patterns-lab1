@@ -1,15 +1,13 @@
 class Report {
-  constructor(data) {
-    this.data = data;
-  }
+  constructor(private data: Record<string, any>) {}
 
-  generate() {
+  generate(): string {
     return `Report Data: ${JSON.stringify(this.data)}`;
   }
 }
 
 class PDFExporter {
-  export(reportContent) {
+  export(reportContent: string): void {
     console.log("Exporting to PDF...");
     console.log(reportContent);
   }

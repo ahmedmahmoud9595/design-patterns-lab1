@@ -1,26 +1,24 @@
 class HTMLBuilder {
-  constructor() {
-    this.title = "";
-    this.image = "";
-    this.description = "";
-  }
+  private title: string = "";
+  private image: string = "";
+  private description: string = "";
 
-  setTitle(title) {
+  setTitle(title: string): this {
     this.title = title;
     return this;
   }
 
-  setImage(image) {
+  setImage(image: string): this {
     this.image = image;
     return this;
   }
 
-  setDescription(description) {
+  setDescription(description: string): this {
     this.description = description;
     return this;
   }
 
-  build() {
+  build(): string {
     return `
       <div class="card">
         <h1>${this.title}</h1>

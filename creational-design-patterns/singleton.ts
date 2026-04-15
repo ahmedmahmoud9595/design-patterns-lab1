@@ -1,18 +1,16 @@
 class Config {
-  constructor() {
-    if (Config.instance) {
-      return Config.instance;
-    }
+  private static instance: Config;
 
+  public settings: { theme: string; language: string };
+
+  private constructor() {
     this.settings = {
       theme: "dark",
       language: "en",
     };
-
-    Config.instance = this;
   }
 
-  static getInstance() {
+  static getInstance(): Config {
     if (!Config.instance) {
       Config.instance = new Config();
     }

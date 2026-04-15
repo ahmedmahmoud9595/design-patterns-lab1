@@ -1,11 +1,11 @@
 class EngineVehicle {
-  startEngine() {
+  startEngine(): void {
     console.log("Engine started");
   }
 }
 
 class NonEngineVehicle {
-  move() {
+  move(): void {
     console.log("Moving manually");
   }
 }
